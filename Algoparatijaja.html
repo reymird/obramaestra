@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100b20">
+<meta name="description" content="Una pequeña experiencia hecha con cariño.">
+<title>Una pequeña obra maestra ❤️</title>
+<style>
+:root{
+  --bg:#100b20; --pink:#ff4f9a; --violet:#9b5cff; --orange:#ff9c55;
+  --white:#fff9ff; --muted:#d9cce8; --glass:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{overflow:hidden}
+button{font:inherit}
+#ambient{position:fixed;inset:0;z-index:0;overflow:hidden;background:
+ radial-gradient(ellipse at 15% 15%,rgba(155,92,255,.34),transparent 42%),
+ radial-gradient(ellipse at 85% 80%,rgba(255,79,154,.24),transparent 42%),
+ linear-gradient(145deg,#100b20,#21103b 55%,#35113d)}
+#ambient:after{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:37px 37px}
+.blob{position:absolute;width:38vmax;height:38vmax;border-radius:50%;filter:blur(75px);opacity:.23;animation:drift 16s ease-in-out infinite alternate}
+.blob.one{background:#a54cff;left:-15%;top:5%}.blob.two{background:#ff4f9a;right:-18%;bottom:-8%;animation-delay:-7s}
+@keyframes drift{to{transform:translate(12vw,-8vh) scale(1.18)}}
+#app{position:relative;z-index:1;height:100svh;max-width:560px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 22px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px}
+.progress{display:flex;gap:5px;flex:1}
+.segment{height:4px;border-radius:8px;background:rgba(255,255,255,.23);flex:1;overflow:hidden}
+.segment i{display:block;height:100%;width:0;background:#fff;border-radius:8px;transition:width .35s}
+.brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e8d9f8;white-space:nowrap}
+#screen{position:relative;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:0;padding:28px 0 20px}
+.panel{width:100%;animation:enter .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#ffc0df;font-weight:800;margin-bottom:17px}
+h1{font-size:clamp(38px,10vw,66px);line-height:.99;letter-spacing:-.055em;margin:0 auto 20px;font-weight:900;max-width:520px}
+h1 .gradient,.gradient{background:linear-gradient(100deg,#fff 5%,#ffb2d5 45%,#c7a5ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--muted);font-size:clamp(15px,4vw,18px);line-height:1.6;max-width:420px;margin:0 auto}
+.big-emoji{font-size:clamp(70px,20vw,112px);line-height:1;margin:0 auto 24px;filter:drop-shadow(0 10px 30px rgba(255,79,154,.3));animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(3deg)}}
+.cta{border:0;border-radius:999px;padding:16px 25px;color:#2b1234;background:linear-gradient(100deg,#ffd0e5,#cdb6ff);font-weight:850;box-shadow:0 12px 36px rgba(255,79,154,.25);cursor:pointer;transition:transform .2s,filter .2s;margin-top:28px}
+.cta:active{transform:scale(.97)}
+.secondary{background:var(--glass);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+.nav{display:flex;gap:10px}
+.nav button,.sound{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:white;border-radius:999px;padding:10px 15px;cursor:pointer}
+.nav button:disabled{opacity:.25;cursor:default}
+.sound{font-size:12px;padding:9px 12px}
+.note{font-size:11px;color:#cbb9dc}
+.card{margin:22px auto 0;padding:20px;border-radius:25px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.15);box-shadow:0 18px 55px rgba(0,0,0,.16);max-width:410px}
+.stat{font-size:clamp(42px,12vw,68px);font-weight:950;letter-spacing:-.06em;background:linear-gradient(100deg,#ff9fc9,#c5a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.chip{padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.13);font-size:12px;color:#f5e7ff}
+.music-card{display:flex;align-items:center;text-align:left;gap:14px;padding:13px;border-radius:20px;background:rgba(0,0,0,.24);margin:24px auto 0;max-width:410px}
+.album{width:76px;height:76px;flex:none;border-radius:15px;background:linear-gradient(135deg,#ff6da9,#8b55ff 60%,#ffad64);display:grid;place-items:center;font-size:34px;box-shadow:0 8px 25px #0004}
+.music-meta{min-width:0;flex:1}.music-meta strong{display:block;font-size:15px}.music-meta span{font-size:12px;color:#d9cce8}
+#yt-wrap{position:absolute;width:1px;height:1px;overflow:hidden;left:-10000px;top:-10000px}
+#yt-player{width:1px;height:1px}
+.heart-stage{position:relative;height:150px;margin:0 auto 12px;display:grid;place-items:center}
+.main-heart{font-size:100px;filter:drop-shadow(0 0 24px rgba(255,79,154,.7));animation:heartbeat 1.25s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}36%{transform:scale(1.08)}}
+.float-heart{position:absolute;bottom:5px;left:50%;font-size:22px;animation:rise 3s linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(-50%,0) scale(.7);opacity:0}20%{opacity:.9}100%{transform:translate(calc(-50% + var(--dx)), -145px) rotate(25deg) scale(1.4);opacity:0}}
+.sparkle{position:fixed;pointer-events:none;z-index:5;font-size:18px;animation:burst 1.4s ease-out forwards}
+@keyframes burst{from{opacity:1;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.5) rotate(100deg)}}
+.small{font-size:12px;color:#d7c5e8;margin-top:15px}
+@media(min-width:600px){#app{padding-top:26px;padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="ambient"><div class="blob one"></div><div class="blob two"></div></div>
+<div id="yt-wrap"><div id="yt-player"></div></div>
+<main id="app">
+  <header class="top">
+    <div class="progress" id="progress"></div>
+    <span class="brand">una historia ✦</span>
+  </header>
+  <section id="screen" aria-live="polite"></section>
+  <footer class="footer">
+    <button class="sound" id="soundBtn" type="button">♫ Activar música</button>
+    <span class="note" id="counter">01 / 06</span>
+    <div class="nav">
+      <button id="prev" type="button" aria-label="Pantalla anterior">←</button>
+      <button id="next" type="button" aria-label="Siguiente pantalla">→</button>
+    </div>
+  </footer>
+</main>
+<script>
+/*
+  PERSONALIZACIÓN:
+  1) Sustituye YOUTUBE_VIDEO_ID por el ID del video de YouTube elegido.
+     Ejemplo: https://www.youtube.com/watch?v=XXXXXXXXXXX -> ID = XXXXXXXXXXX
+  2) Cambia el texto de las pantallas si quieres hacerla más personal.
+*/
+const YOUTUBE_VIDEO_ID = "kyjXeS2pNpU";
+
+const slides = [
+  {
+    eyebrow:"tengo algo para ti",
+    html:`<div class="big-emoji">💌</div><h1>Esto no es un <span class="gradient">Spotify Wrapped...</span></h1><p>Pero sí tiene un resumen bastante especial. Y, spoiler: tú eres la protagonista. 👀</p><button class="cta" data-start>Descubrir mi sorpresa ✨</button>`
+  },
+  {
+    eyebrow:"capítulo 01 · estadísticas del corazón",
+    html:`<div class="big-emoji">📊</div><h1>Mis datos favoritos</h1><div class="card"><div class="stat">∞</div><p>Veces que puedes sacarme una sonrisa sin siquiera intentarlo.</p></div><div class="chips"><span class="chip">100% tú</span><span class="chip">0% arrepentimiento</span><span class="chip">Mucho cariño</span></div>`
+  },
+  {
+    eyebrow:"capítulo 02 · mi descubrimiento del año",
+    html:`<div class="big-emoji">✨</div><h1>Mi mejor descubrimiento...</h1><p>Fue darme cuenta de que hay personas que tienen algo diferente. De esas que hacen que un día normal se sienta un poquito más bonito.</p><div class="card"><p><strong class="gradient">Y sí, estoy hablando de ti.</strong> No te me pongas presumida ahora. 😂</p></div>`
+  },
+  {
+    eyebrow:"capítulo 03 · la banda sonora",
+    html:`<div class="big-emoji">🎧</div><h1>Hay canciones que <span class="gradient">lo dicen todo</span></h1><p>Y esta me pareció perfecta para acompañar lo que quiero decirte.</p><div class="music-card"><div class="album">❤️‍🔥</div><div class="music-meta"><strong>Obra Maestra</strong><span>Romeo Santos · nuestra banda sonora</span></div><span>♫</span></div><p class="small">La música empieza cuando tocaste «Descubrir mi sorpresa».</p>`
+  },
+  {
+    eyebrow:"capítulo 04 · una pequeña confesión",
+    html:`<div class="big-emoji">🥹</div><h1>No sé si te lo digo suficiente...</h1><p>pero me encanta tu forma de ser, tus ocurrencias y esa manera tan tuya de hacerte notar.</p><div class="card"><p>Si esto fuera un ranking, te llevas el primer lugar. Y no hay opción de reclamar el resultado. 😂🏆</p></div>`
+  },
+  {
+    eyebrow:"resultado final · edición especial",
+    html:`<div class="heart-stage"><span class="main-heart">💗</span><span class="float-heart" style="--dx:-95px">💖</span><span class="float-heart" style="--dx:75px;animation-delay:.7s">💕</span><span class="float-heart" style="--dx:125px;animation-delay:1.3s">✨</span></div><h1>Mi verdadera <span class="gradient">obra maestra</span></h1><p>No es una canción, ni un resumen, ni una estadística...</p><div class="card"><p><strong>Es la suerte de coincidir contigo.</strong><br>Y si pudiera repetir este Wrapped, te elegiría otra vez. ❤️</p></div><button class="cta" data-fire>Volver a sentirlo ✨</button><p class="small">Hecho con cariño. Y con un poquito de cursilería, no lo voy a negar. 😂</p>`
+  }
+];
+
+let current = 0;
+let player = null;
+let playerReady = false;
+let musicStarted = false;
+let apiRequested = false;
+
+const screen = document.getElementById("screen");
+const progress = document.getElementById("progress");
+const counter = document.getElementById("counter");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+const soundBtn = document.getElementById("soundBtn");
+
+function buildProgress(){
+  progress.innerHTML = slides.map((_,i)=>`<span class="segment"><i></i></span>`).join("");
+}
+function updateProgress(){
+  [...progress.children].forEach((seg,i)=>seg.firstElementChild.style.width = i<=current ? "100%" : "0%");
+  counter.textContent = `${String(current+1).padStart(2,"0")} / ${String(slides.length).padStart(2,"0")}`;
+}
+function render(){
+  screen.innerHTML = `<div class="panel">${slides[current].html}</div>`;
+  updateProgress();
+  prev.disabled = current===0;
+  next.disabled = current===slides.length-1;
+  next.textContent = current===slides.length-1 ? "✓" : "→";
+  next.setAttribute("aria-label",current===slides.length-1?"Final":"Siguiente pantalla");
+  screen.querySelector("[data-start]")?.addEventListener("click",()=>{startMusic();go(1);});
+  screen.querySelector("[data-fire]")?.addEventListener("click",()=>{burstHearts();go(0);});
+}
+function go(n){
+  current = Math.max(0,Math.min(slides.length-1,n));
+  render();
+}
+function startMusic(){
+  if(!musicStarted){
+    musicStarted = true;
+    if(playerReady && YOUTUBE_VIDEO_ID!=="YOUTUBE_VIDEO_ID") {
+      player.loadVideoById(YOUTUBE_VIDEO_ID);
+      player.unMute();
+      player.setVolume(70);
+      player.playVideo();
+    } else {
+      soundBtn.textContent = "♫ Música pendiente";
+    }
+  } else if(playerReady && player && YOUTUBE_VIDEO_ID!=="YOUTUBE_VIDEO_ID"){
+    player.playVideo();
+  }
+}
+function toggleMusic(){
+  if(!musicStarted){startMusic();return;}
+  if(playerReady && player && YOUTUBE_VIDEO_ID!=="YOUTUBE_VIDEO_ID"){
+    const state=player.getPlayerState();
+    if(state===1){player.pauseVideo();soundBtn.textContent="♫ Reanudar música";}
+    else{player.playVideo();soundBtn.textContent="♫ Pausar música";}
+  } else {
+    soundBtn.textContent="♫ Añade el ID de YouTube";
+  }
+}
+function loadYouTubeAPI(){
+  if(apiRequested || YOUTUBE_VIDEO_ID==="YOUTUBE_VIDEO_ID") return;
+  apiRequested=true;
+  const tag=document.createElement("script");
+  tag.src="https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+}
+window.onYouTubeIframeAPIReady=function(){
+  player=new YT.Player("yt-player",{
+    height:"1",width:"1",videoId:YOUTUBE_VIDEO_ID,
+    playerVars:{playsinline:1,rel:0,controls:0,iv_load_policy:3},
+    events:{
+      onReady:()=>{playerReady=true; if(musicStarted){player.unMute();player.setVolume(70);player.playVideo();}},
+      onStateChange:e=>{if(e.data===1)soundBtn.textContent="♫ Pausar música";if(e.data===2||e.data===0)soundBtn.textContent="♫ Reanudar música";}
+    }
+  });
+};
+function burstHearts(){
+  const symbols=["💖","💗","💕","✨","💘","🌟"];
+  for(let i=0;i<34;i++){
+    const el=document.createElement("span");
+    el.className="sparkle";
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=(45+Math.random()*10)+"vw";
+    el.style.top=(42+Math.random()*16)+"vh";
+    el.style.setProperty("--x",((Math.random()-.5)*window.innerWidth*.9)+"px");
+    el.style.setProperty("--y",(-60-Math.random()*window.innerHeight*.65)+"px");
+    el.style.animationDelay=(Math.random()*.25)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),1900);
+  }
+}
+prev.addEventListener("click",()=>go(current-1));
+next.addEventListener("click",()=>go(current+1));
+soundBtn.addEventListener("click",toggleMusic);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(current+1);if(e.key==="ArrowLeft")go(current-1);});
+let touchX=0;
+screen.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].screenX;},{passive:true});
+screen.addEventListener("touchend",e=>{
+  const dx=e.changedTouches[0].screenX-touchX;
+  if(Math.abs(dx)>65)go(current+(dx<0?1:-1));
+},{passive:true});
+
+buildProgress();
+render();
+loadYouTubeAPI();
+</script>
+</body>
+</html>
